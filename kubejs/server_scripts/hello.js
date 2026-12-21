@@ -4,7 +4,7 @@ let liveUpdateTick = 0
 ServerEvents.tick(event => {
   liveUpdateTick++
   if (liveUpdateTick % 200 === 0) {
-    event.server.tell('LIVE UPDATE TEST: GitHub script is running!')
+    event.server.tell('LIVE UPDATE V2: changed while you were playing!')
   }
 })
 PlayerEvents.loggedIn(event => {
