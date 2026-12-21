@@ -1,0 +1,22 @@
+name: Package live scripts
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'kubejs/**'
+      - '.github/workflows/kubejs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package server scripts
+        run: cd kubejs && zip -r ../kubejs-live-scripts.zip server_scripts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kubejs-live-scripts
+          path: kubejs-live-scripts.zip
+          if-no-files-found: error
