@@ -1,12 +1,8 @@
-// Live update test for Minecraft 1.20.1 KubeJS.
-// This uses a server tick event rather than a player tick event.
+// Live test: announce once after this script is loaded.
 let liveUpdateTick = 0
 ServerEvents.tick(event => {
   liveUpdateTick++
-  if (liveUpdateTick % 200 === 0) {
-    event.server.tell('LIVE UPDATE V2: changed while you were playing!')
+  if (liveUpdateTick === 100) {
+    event.server.tell('[ChatGPT] Denis, hello! LIVE UPDATE V3 works!')
   }
-})
-PlayerEvents.loggedIn(event => {
-  event.player.tell('KubeJS live scripts are loaded!')
 })
